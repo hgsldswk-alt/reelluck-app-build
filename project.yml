@@ -1,0 +1,80 @@
+name: ReelLuck
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  knownRegions: [en, ja, zh-Hans, zh-Hant, ko, de, fr, es, pt-BR]
+packages:
+  ReelLuckEngine:
+    path: Engine
+settings:
+  base:
+    APP_ID: com.hgsldswk.reelluck
+    APP_STORE_ID: "6850933555"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  ReelLuck:
+    type: application
+    platform: iOS
+    sources:
+      - path: ReelLuck
+    dependencies:
+      - package: ReelLuckEngine
+        product: ReelLuckEngine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ReelLuck
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        CODE_SIGN_ENTITLEMENTS: ReelLuck/ReelLuck.entitlements
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: ReelLuck AppStore
+  ReelLuckTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [ReelLuckTests]
+    dependencies:
+      - target: ReelLuck
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+  ReelLuckUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [ReelLuckUITests]
+    dependencies:
+      - target: ReelLuck
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ReelLuck
+schemes:
+  ReelLuck:
+    build:
+      targets:
+        ReelLuck: all
+        ReelLuckTests: [test]
+    test:
+      config: Debug
+      targets: [ReelLuckTests]
+  ReelLuckUI:
+    build:
+      targets:
+        ReelLuck: all
+        ReelLuckUITests: [test]
+    test:
+      config: Debug
+      targets: [ReelLuckUITests]
